@@ -15,22 +15,41 @@ exports.getAIText = async (req,res)=>{
             })
         }
         
-        if(!data){
+        if(typeof data !== "string" || !data.trim()){
             return res.status(400).json({
                 success:false,
                 message:"Please ask something?"
             })
         }
 
+        const question = data.trim().slice(0, 4000);
+
         // Save user message to Chat collection
         await Chat.create({
-            message: data,
+            message: question,
             sender: "user",
             user: id,
         });
 
+        // Recent chat turns provide conversational context only; EduAI's trusted
+        // system instructions in Gemini.js remain authoritative.
+        const recentMessages = await Chat.find({ user: id })
+            .sort({ createdAt: -1 })
+            .limit(13)
+            .select("message sender")
+            .lean();
+
+        const history = recentMessages
+            .reverse()
+            .filter((message) => message.sender === "user" || message.sender === "bot")
+            .slice(0, -1)
+            .map((message) => ({
+                text: message.message,
+                sender: message.sender,
+            }));
+
         // Get AI response
-        let response = await geminiGenerate(data);
+        let response = await geminiGenerate(question, history);
 
         // Save bot response to Chat collection
         await Chat.create({
@@ -41,19 +60,19 @@ exports.getAIText = async (req,res)=>{
 
         // Also save to Gemini collection for backward compatibility
         await Gemini.create({
-            question: data,
-            response: response,
+            question,
+            response,
             user: id,
         });
 
         return res.status(200).json({
             success:true,
-            message:"Gemini Worked Successfully",
+            message:"EduAI response generated successfully",
             response,
         });
 
     } catch (err){
-        console.log("Error in gemini controller",err);
+        console.log("Error in EduAI controller",err);
         res.status(500).json({
             success:false,
             message:"Internal Server error",

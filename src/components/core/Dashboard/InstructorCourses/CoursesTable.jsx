@@ -8,6 +8,7 @@ import { FaCheck } from "react-icons/fa"
 import { FiEdit2 } from "react-icons/fi"
 import { HiClock } from "react-icons/hi"
 import { RiDeleteBin6Line } from "react-icons/ri"
+import { MdOutlineVisibility } from "react-icons/md"
 import { useNavigate } from "react-router-dom"
 
 import { formatDate } from "../../../../services/formatDate"
@@ -116,6 +117,25 @@ export default function CoursesTable({ courses, setCourses }) {
                   ₹{course.price}
                 </Td>
                 <Td className="text-sm font-medium text-richblack-100 ">
+                  <button
+                    disabled={loading}
+                    onClick={() => {
+                      // Navigate to the first section and subsection of the course for preview
+                      if (course.courseContent && course.courseContent.length > 0 && 
+                          course.courseContent[0]?.subSection && course.courseContent[0].subSection.length > 0) {
+                        navigate(
+                          `/view-course/${course._id}/section/${course.courseContent[0]._id}/sub-section/${course.courseContent[0].subSection[0]._id}`
+                        )
+                      } else {
+                        // If no content, still navigate to view course (might show empty state)
+                        navigate(`/view-course/${course._id}`)
+                      }
+                    }}
+                    title="View"
+                    className="px-2 transition-all duration-200 hover:scale-110 hover:text-blue-300"
+                  >
+                    <MdOutlineVisibility size={20} />
+                  </button>
                   <button
                     disabled={loading}
                     onClick={() => {

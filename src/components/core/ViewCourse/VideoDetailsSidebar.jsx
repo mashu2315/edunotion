@@ -18,6 +18,7 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
     totalNoOfLectures,
     completedLectures,
   } = useSelector((state) => state.viewCourse)
+  const { user } = useSelector((state) => state.profile)
 
   useEffect(() => {
     ;(() => {
@@ -45,7 +46,12 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
           <div className="flex w-full items-center justify-between ">
             <div
               onClick={() => {
-                navigate(`/dashboard/enrolled-courses`)
+                // Navigate based on user type
+                if (user?.accountType === 'Instructor' || user?.accountType === 'Admin') {
+                  navigate(`/dashboard/my-courses`)
+                } else {
+                  navigate(`/dashboard/enrolled-courses`)
+                }
               }}
               className="flex h-[35px] w-[35px] items-center justify-center rounded-full bg-richblack-100 p-1 text-richblack-700 hover:scale-90"
               title="back"

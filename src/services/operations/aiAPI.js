@@ -5,7 +5,7 @@ import { aiEndpoints } from "../apis"
 const { AI_ASSISTANT_API, AI_CHAT_HISTORY_API, AI_CLEAR_HISTORY_API } = aiEndpoints
 
 export async function sendMessageToAI(token, question) {
-  const toastId = toast.loading("AI is thinking...")
+  const toastId = toast.loading("EduAI is thinking...")
   try {
     const response = await apiConnector(
       "POST",

@@ -145,7 +145,9 @@ function App() {
       }>
 
       {
-        user?.accountType === ACCOUNT_TYPE.STUDENT && (
+        (user?.accountType === ACCOUNT_TYPE.STUDENT || 
+         user?.accountType === ACCOUNT_TYPE.INSTRUCTOR || 
+         user?.accountType === ACCOUNT_TYPE.ADMIN) && (
           <>
           <Route 
             path="view-course/:courseId/section/:sectionId/sub-section/:subSectionId"

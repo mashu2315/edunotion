@@ -119,7 +119,7 @@ exports.createCourse = async (req, res) => {
       },
       { new: true }
     )
-    console.log("HEREEEEEEEE", categoryDetails2)
+
     // Return the new course and a success message
     res.status(200).json({
       success: true,
@@ -509,6 +509,13 @@ exports.getInstructorCourses = async (req, res) => {
     const instructorCourses = await Course.find({
       instructor: instructorId,
     }).sort({ createdAt: -1 })
+    .populate({
+      path: "courseContent",
+      populate: {
+        path: "subSection",
+      },
+    })
+    .exec()
 
     // Return the instructor's courses
     res.status(200).json({

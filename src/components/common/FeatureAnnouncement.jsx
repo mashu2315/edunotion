@@ -57,7 +57,7 @@ function FeatureAnnouncement() {
               </div>
               <div>
                 <h2 className="text-2xl font-bold text-white">New Feature!</h2>
-                <p className="text-sm text-richblack-300">AI Assistant is here</p>
+                <p className="text-sm text-richblack-300">EduAI is here</p>
               </div>
             </div>
             <button
@@ -72,7 +72,7 @@ function FeatureAnnouncement() {
           {/* Content */}
           <div className="mb-6">
             <p className="text-richblack-5 text-lg mb-3 leading-relaxed">
-              🎉 We're excited to introduce our new <span className="font-bold text-blue-400">AI Assistant</span>!
+              🎉 We're excited to introduce <span className="font-bold text-blue-400">EduAI</span>, your educational assistant from EduNotion!
             </p>
             <div className="space-y-2 text-richblack-300">
               <p className="flex items-start gap-2">

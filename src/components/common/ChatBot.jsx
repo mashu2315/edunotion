@@ -2,13 +2,12 @@ import { useState, useRef, useEffect } from "react"
 import { FaRobot, FaTimes, FaPaperPlane, FaSpinner, FaTrash } from "react-icons/fa"
 import { sendMessageToAI, getChatHistory, clearChatHistory } from "../../services/operations/aiAPI"
 import { useSelector } from "react-redux"
-import { Navigate } from "react-router-dom"
 
 function ChatBot() {
   const [isOpen, setIsOpen] = useState(false)
   const [messages, setMessages] = useState([
     {
-      text: "Hello! I'm your AI assistant. How can I help you today?",
+      text: "Hello! I'm EduAI, your educational assistant from EduNotion. How can I help you learn today?",
       sender: "bot",
       timestamp: new Date(),
     },
@@ -34,6 +33,9 @@ function ChatBot() {
     }
   }, [isOpen])
 
+  // Reuse EduAI's welcome message whenever chat history is empty or cleared.
+  const EDUAI_WELCOME_MESSAGE = "Hello! I'm EduAI, your educational assistant from EduNotion. How can I help you learn today?"
+
   // Load chat history when component mounts or when chat opens
   useEffect(() => {
     const loadHistory = async () => {
@@ -52,7 +54,7 @@ function ChatBot() {
             // If no history, keep the welcome message
             setMessages([
               {
-                text: "Hello! I'm your AI assistant. How can I help you today?",
+                text: EDUAI_WELCOME_MESSAGE,
                 sender: "bot",
                 timestamp: new Date(),
               },
@@ -73,7 +75,7 @@ function ChatBot() {
     if (!inputMessage.trim() || isLoading) return
 
     if (!token) {
-      alert("Please login to use the AI assistant")
+      alert("Please login to use EduAI")
      
       return
     }
@@ -120,7 +122,7 @@ function ChatBot() {
       if (success) {
         setMessages([
           {
-            text: "Hello! I'm your AI assistant. How can I help you today?",
+            text: EDUAI_WELCOME_MESSAGE,
             sender: "bot",
             timestamp: new Date(),
           },
@@ -150,11 +152,11 @@ function ChatBot() {
         <button
           onClick={() => setIsOpen(true)}
           className="fixed bottom-8 right-8 z-50 bg-gradient-to-r from-blue-500 to-caribbeangreen-500 hover:from-blue-600 hover:to-caribbeangreen-600 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-all duration-300 animate-bounce hover:animate-none group"
-          aria-label="Open AI Assistant"
+          aria-label="Open EduAI Assistant"
         >
           <FaRobot className="text-2xl group-hover:rotate-12 transition-transform duration-300" />
           <span className="absolute -top-2 -right-2 bg-yellow-50 text-richblack-900 text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center animate-pulse">
-            B
+            E
           </span>
         </button>
       )}
@@ -169,8 +171,8 @@ function ChatBot() {
                 <FaRobot className="text-xl" />
               </div>
               <div>
-                <h3 className="font-bold text-lg">AI Assistant</h3>
-                <p className="text-xs text-white/80">Online</p>
+                <h3 className="font-bold text-lg">EduAI</h3>
+                <p className="text-xs text-white/80">Educational Assistant</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -242,7 +244,7 @@ function ChatBot() {
                     <div className="bg-richblack-800 text-richblack-5 border border-richblack-700 rounded-2xl rounded-bl-none p-3 shadow-lg">
                       <div className="flex items-center gap-2">
                         <FaSpinner className="animate-spin text-blue-400" />
-                        <span className="text-sm text-richblack-300">Thinking...</span>
+                        <span className="text-sm text-richblack-300">EduAI is thinking...</span>
                       </div>
                     </div>
                   </div>
@@ -281,7 +283,7 @@ function ChatBot() {
             </div>
             {!token && (
               <p className="text-xs text-yellow-50 mt-2 text-center">
-                Please login to use the AI assistant
+                Please login to use EduAI
               </p>
             )}
           </div>
